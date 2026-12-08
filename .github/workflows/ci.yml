@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: validar
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: yamllint
+        run: |
+          pip install yamllint==1.35.1
+          yamllint .
+
+      - name: kubeconform
+        run: |
+          kubectl kustomize k8s/ > /tmp/manifiestos.yaml
+          docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -ignore-missing-schemas < /tmp/manifiestos.yaml
+
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  desplegar:
+    name: desplegar
+    needs: validar
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar k3d
+        run: curl -sfL https://raw.githubusercontent.com/k3d-io/k3d/v5.9.0/install.sh | TAG=v5.9.0 bash
+
+      - name: Instalar kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: v1.34.1
+
+      - name: Crear clúster
+        run: k3d cluster create --config k3d/cluster.yaml
+
+      - name: Crear namespace y Secret desde .env.example
+        run: |
+          cp .env.example .env
+          kubectl create namespace mini-nortelog --dry-run=client -o yaml | kubectl apply -f -
+          kubectl -n mini-nortelog create secret generic postgres-credentials --from-env-file=.env
+
+      - name: Desplegar y esperar
+        run: |
+          kubectl apply -k k8s/
+          for D in web envios postgres adminer; do
+            kubectl -n mini-nortelog rollout status deployment/$D --timeout=300s
+          done
+
+      - name: Comprobar los tres servicios
+        run: |
+          for H in web envios adminer; do
+            curl --retry 10 --retry-all-errors --retry-delay 3 -fsS -o /dev/null -H "Host: $H.nortelog.localhost" http://localhost:8080/
+            echo "$H OK"
+          done
+
+      - name: Borrar clúster
+        if: always()
+        run: k3d cluster delete mini-nortelog
