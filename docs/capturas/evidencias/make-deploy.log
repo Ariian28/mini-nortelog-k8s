@@ -1,0 +1,22 @@
+kubectl create namespace mini-nortelog --dry-run=client -o yaml | kubectl apply -f -
+namespace/mini-nortelog unchanged
+kubectl -n mini-nortelog create secret generic postgres-credentials --from-env-file=.env --dry-run=client -o yaml | kubectl apply -f -
+secret/postgres-credentials unchanged
+kubectl apply -k k8s/
+namespace/mini-nortelog configured
+configmap/web-html unchanged
+service/adminer unchanged
+service/envios unchanged
+service/postgres unchanged
+service/web unchanged
+persistentvolumeclaim/postgres-data unchanged
+deployment.apps/adminer unchanged
+deployment.apps/envios unchanged
+deployment.apps/postgres unchanged
+deployment.apps/web unchanged
+ingress.networking.k8s.io/mini-nortelog unchanged
+for d in web envios postgres adminer; do kubectl -n mini-nortelog rollout status deployment/$d --timeout=300s; done
+deployment "web" successfully rolled out
+deployment "envios" successfully rolled out
+deployment "postgres" successfully rolled out
+deployment "adminer" successfully rolled out
