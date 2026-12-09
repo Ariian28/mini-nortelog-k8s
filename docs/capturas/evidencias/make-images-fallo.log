@@ -1,0 +1,2 @@
+Error response from daemon: failed to resolve reference "docker.io/library/nginx:1.27.3-alpine": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27.3-alpine": dialing registry-1.docker.io:443 container via direct connection because Docker Desktop has no HTTPS proxy: connecting to registry-1.docker.io:443: dial tcp: lookup registry-1.docker.io: no such host
+make: *** [Makefile:26: images] Error 1
