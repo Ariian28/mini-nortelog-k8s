@@ -47,7 +47,9 @@ Las ramas de las fases 1 a 5 se encadenaron: cada una partía de la anterior, as
 
 **6. `make images` no importaba todas las imágenes.** `k3d image import` reportaba `content digest not found` y solo dejaba las imágenes en algunos nodos. Se verificó con `ctr -n k8s.io images ls`. La solución fue guardar cada imagen con `docker save` e importarla en cada nodo con `ctr`. Está en la PR #19 y el objetivo ya funciona: cada nodo tiene las cuatro imágenes.
 
-[CAPTURA: salida de `make images` con los cuatro nodos verificados]
+![Error de make images por DNS](capturas/proceso/b-05-make-images-error.png)
+
+![Verificación de las cuatro imágenes en los tres nodos](capturas/proceso/b-05-verificacion-nodos.png)
 
 **7. Pods en `Unknown` y reinicios tras apagar y encender el equipo.** El clúster no se paró antes de apagar. Al encenderlo de nuevo, los pods se reiniciaron con los contenedores de k3d: `web` con 1 reinicio por réplica, `envios` con 1 en cada réplica, y `adminer` y `postgres` con 2 cada uno. Tras el arranque volvieron a `Running` sin intervención manual, según `kubectl get all -n mini-nortelog` (`docs/capturas/evidencias/kubectl-get-all.log`).
 
