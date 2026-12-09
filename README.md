@@ -4,7 +4,8 @@
 
 Versión reducida de los servicios de NorteLog, una empresa ficticia, desplegada en un clúster de Kubernetes local creado con k3d sobre WSL2. Proyecto formativo de 2º de ASIR.
 
-**Resumen:** Un pequeño laboratorio de Kubernetes que ejecuta una versión reducida de los servicios de NorteLog: un sitio web con nginx, un rastreador de envíos basado en whoami, PostgreSQL con almacenamiento persistente, Adminer y un Ingress de Traefik. Se ejecuta localmente en k3d dentro de WSL2 y se inicia con pocos comandos. Una canalización de CI valida los manifiestos y los despliega en un clúster limpio con cada push.
+**Summary:** A small Kubernetes lab that runs a mini version of the NorteLog services: an nginx website, a whoami shipment tracker, PostgreSQL with persistent storage, Adminer and a Traefik ingress.
+It runs locally on k3d inside WSL2 and comes up with a few commands. A CI pipeline validates the manifests and deploys them to a clean cluster on every push.
 
 ## Arquitectura
 
