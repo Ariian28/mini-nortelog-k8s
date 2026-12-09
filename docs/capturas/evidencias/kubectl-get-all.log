@@ -1,0 +1,27 @@
+NAME                            READY   STATUS    RESTARTS      AGE     IP           NODE                         NOMINATED NODE   READINESS GATES
+pod/adminer-5c6664cf67-wd5q2    1/1     Running   2 (39m ago)   22h     10.42.1.41   k3d-mini-nortelog-agent-0    <none>           <none>
+pod/envios-57f6b9dc89-8r4kc     1/1     Running   1 (40m ago)   4h13m   10.42.0.27   k3d-mini-nortelog-server-0   <none>           <none>
+pod/envios-57f6b9dc89-c6lsx     1/1     Running   1 (39m ago)   4h20m   10.42.1.37   k3d-mini-nortelog-agent-0    <none>           <none>
+pod/envios-57f6b9dc89-svtgh     1/1     Running   1 (40m ago)   4h21m   10.42.0.25   k3d-mini-nortelog-server-0   <none>           <none>
+pod/postgres-8548658c76-tzxdv   1/1     Running   2 (39m ago)   22h     10.42.1.40   k3d-mini-nortelog-agent-0    <none>           <none>
+pod/web-c475f7659-jdmms         1/1     Running   1 (39m ago)   9h      10.42.1.39   k3d-mini-nortelog-agent-0    <none>           <none>
+pod/web-c475f7659-ljk82         1/1     Running   1 (40m ago)   4h22m   10.42.0.24   k3d-mini-nortelog-server-0   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/adminer    ClusterIP   10.43.183.192   <none>        80/TCP     22h   app=adminer
+service/envios     ClusterIP   10.43.177.150   <none>        80/TCP     22h   app=envios
+service/postgres   ClusterIP   10.43.115.128   <none>        5432/TCP   22h   app=postgres
+service/web        ClusterIP   10.43.139.112   <none>        80/TCP     22h   app=web
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                   SELECTOR
+deployment.apps/adminer    1/1     1            1           22h   adminer      adminer:4.8.1            app=adminer
+deployment.apps/envios     3/3     3            3           22h   whoami       traefik/whoami:v1.10.3   app=envios
+deployment.apps/postgres   1/1     1            1           22h   postgres     postgres:17.2-alpine     app=postgres
+deployment.apps/web        2/2     2            2           22h   nginx        nginx:1.27.3-alpine      app=web
+
+NAME                                  DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                   SELECTOR
+replicaset.apps/adminer-5c6664cf67    1         1         1       22h     adminer      adminer:4.8.1            app=adminer,pod-template-hash=5c6664cf67
+replicaset.apps/envios-57f6b9dc89     3         3         3       22h     whoami       traefik/whoami:v1.10.3   app=envios,pod-template-hash=57f6b9dc89
+replicaset.apps/envios-9f74cfc56      0         0         0       4h22m   whoami       traefik/whoami:v1.10.2   app=envios,pod-template-hash=9f74cfc56
+replicaset.apps/postgres-8548658c76   1         1         1       22h     postgres     postgres:17.2-alpine     app=postgres,pod-template-hash=8548658c76
+replicaset.apps/web-c475f7659         2         2         2       22h     nginx        nginx:1.27.3-alpine      app=web,pod-template-hash=c475f7659

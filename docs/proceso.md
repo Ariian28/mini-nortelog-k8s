@@ -49,7 +49,7 @@ Las ramas de las fases 1 a 5 se encadenaron: cada una partía de la anterior, as
 
 [CAPTURA: salida de `make images` con los cuatro nodos verificados]
 
-**7. Pods en `Unknown` tras apagar el equipo.** No se paró el clúster antes de apagar. Al volver, los Pods se recuperaron solos en unos minutos, sin pérdida de datos en PostgreSQL.
+**7. Pods en `Unknown` y reinicios tras apagar y encender el equipo.** El clúster no se paró antes de apagar. Al encenderlo de nuevo, los pods se reiniciaron con los contenedores de k3d: `web` con 1 reinicio por réplica, `envios` con 1 en cada réplica, y `adminer` y `postgres` con 2 cada uno. Tras el arranque volvieron a `Running` sin intervención manual, según `kubectl get all -n mini-nortelog` (`docs/capturas/evidencias/kubectl-get-all.log`).
 
 **8. La tabla de la prueba 6 se perdió en la prueba 6c.** Es el resultado esperado: `make destroy` borra el volumen de `local-path`.
 
