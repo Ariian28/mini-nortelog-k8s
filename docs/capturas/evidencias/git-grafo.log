@@ -1,0 +1,61 @@
+*   5e457e9 (HEAD -> docs/evidencias-1, origin/main, origin/HEAD, main) Merge pull request #21 from Ariian28/docs/capturas
+|\  
+| * 2c6be98 (origin/docs/capturas, docs/capturas) docs(capturas): añade la estructura y la lista de capturas del proceso
+|/  
+*   1e5b6cd Merge pull request #20 from Ariian28/docs/proceso
+|\  
+| * 97845d6 (origin/docs/proceso, docs/proceso) docs(proceso): documenta la cronología, incidencias y capturas pendientes
+|/  
+*   a5cdee7 Merge pull request #19 from Ariian28/fix/make-images
+|\  
+| * b00a622 (origin/fix/make-images, fix/make-images) fix(make): importa las imágenes en cada nodo con ctr
+* |   33eb385 Merge pull request #18 from Ariian28/docs/resumen-ingles
+|\ \  
+| |/  
+|/|   
+| * fe069e3 (origin/docs/resumen-ingles, docs/resumen-ingles) docs(readme): añade el resumen en inglés
+|/  
+*   1debe81 Merge pull request #17 from Ariian28/docs/readme-fix
+|\  
+| * cc86964 (origin/docs/readme-fix, docs/readme-fix) docs(readme): corrige los bloques de código de arquitectura y estructura
+|/  
+*   1b7796c (tag: v1.0.0) Merge pull request #16 from Ariian28/docs/readme
+|\  
+| * 0e3ecc3 (origin/docs/readme, docs/readme) docs(runbook): añade RB-01 con el despliegue desde cero
+| * 457f945 docs(readme): documenta el proyecto y añade la licencia MIT
+* |   d42f0cc Merge pull request #15 from Ariian28/docs/pruebas
+|\ \  
+| |/  
+|/|   
+| * d261688 (origin/docs/pruebas, docs/pruebas) docs(pruebas): documenta las siete pruebas del proyecto
+|/  
+*   1073542 Merge pull request #14 from Ariian28/feat/makefile
+|\  
+| * d0c10ca (origin/feat/makefile, feat/makefile) feat(make): añade Makefile con el ciclo de vida del clúster
+|/  
+*   dbe1558 Merge pull request #13 from Ariian28/feat/ci
+|\  
+| * 1814fb6 (origin/feat/ci, feat/ci) fix(lint): parte la línea larga del CSS en el ConfigMap
+| * c06aa12 docs(readme): añade la insignia de la pipeline
+| * efae11f feat(ci): añade pipeline con validación y despliegue en k3d
+| * cdf83df chore(lint): añade configuración de yamllint
+* | e219c7f Merge pull request #12 from Ariian28/feat/ingress
+|\| 
+| * c0a81d2 (origin/feat/ingress, feat/ingress) feat(ingress): expone web, envios y adminer por Traefik con 3 hosts
+| * f3c7888 feat(adminer): despliega Adminer conectado a PostgreSQL por el Service
+* | 1f61599 Merge pull request #11 from Ariian28/feat/postgres
+|\| 
+| * 8cd90a4 (origin/feat/postgres, feat/postgres) feat(postgres): despliega PostgreSQL con PVC de 1 GiB y Service
+* | 0ba936c Merge pull request #10 from Ariian28/feat/envios
+|\| 
+| * d05619d (origin/feat/envios, feat/envios) feat(envios): despliega whoami con 3 réplicas, Service y sondas de salud
+* | 8e5c848 (tag: v0.1.0) Merge pull request #9 from Ariian28/feat/web
+|\| 
+| * a500b58 (origin/feat/web, feat/web) feat(web): añade Deployment de 2 réplicas, Service y kustomization
+| * 08d7fa0 feat(web): sirve la página corporativa desde un ConfigMap
+* | 9a5c5ea Merge pull request #8 from Ariian28/feat/cluster
+|\| 
+| * bcc8877 (origin/feat/cluster, feat/cluster) docs(adr): documenta la elección de k3d frente a un clúster real
+| * 36bd986 feat(k3d): define el clúster con 1 server y 2 agents
+|/  
+* 3afa3e1 chore: inicializa el repositorio
