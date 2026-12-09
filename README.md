@@ -4,26 +4,31 @@
 
 Versión reducida de los servicios de NorteLog, una empresa ficticia, desplegada en un clúster de Kubernetes local creado con k3d sobre WSL2. Proyecto formativo de 2º de ASIR.
 
-**Summary:** A small Kubernetes lab that runs a mini version of the NorteLog services: an nginx website, a shipment tracker based on whoami, PostgreSQL with persistent storage, Adminer and a Traefik ingress. It runs locally on k3d inside WSL2 and comes up with a few commands. A CI pipeline validates the manifests and deploys them to a clean cluster on every push.
+**Resumen:** Un pequeño laboratorio de Kubernetes que ejecuta una versión reducida de los servicios de NorteLog: un sitio web con nginx, un rastreador de envíos basado en whoami, PostgreSQL con almacenamiento persistente, Adminer y un Ingress de Traefik. Se ejecuta localmente en k3d dentro de WSL2 y se inicia con pocos comandos. Una canalización de CI valida los manifiestos y los despliega en un clúster limpio con cada push.
 
 ## Arquitectura
 
 Exterior (Windows, WSL y k3d):
+
+```text
 Windows (navegador)
-   │ http://<servicio>.nortelog.localhost:8080
+   │  http://<servicio>.nortelog.localhost:8080
    ▼
-WSL2 (Ubuntu) ── puerto 8080
+WSL2 (Ubuntu)  ── puerto 8080
    │
    ▼
 Contenedores de k3d
-   ├─ k3d-mini-nortelog-serverlb balanceador: 8080 → 80
-   ├─ k3d-mini-nortelog-server-0 control plane de K3s
-   ├─ k3d-mini-nortelog-agent-0 nodo de trabajo
-   └─ k3d-mini-nortelog-agent-1 nodo de trabajo
+   ├─ k3d-mini-nortelog-serverlb   balanceador: 8080 → 80
+   ├─ k3d-mini-nortelog-server-0   control plane de K3s
+   ├─ k3d-mini-nortelog-agent-0    nodo de trabajo
+   └─ k3d-mini-nortelog-agent-1    nodo de trabajo
+```
 
 Interior del clúster (namespace `mini-nortelog`):
+
+```text
 Ingress (Traefik): web.nortelog.localhost, envios.nortelog.localhost, adminer.nortelog.localhost
-   ├─ Service web ──────────► Deployment web (2 réplicas, nginx) ◄── ConfigMap web-html
+   ├─ Service web ──────────► Deployment web (2 réplicas, nginx)  ◄── ConfigMap web-html
    ├─ Service envios ───────► Deployment envios (3 réplicas, whoami)
    └─ Service adminer ──────► Deployment adminer (1 réplica)
                                   │
@@ -31,6 +36,7 @@ Ingress (Traefik): web.nortelog.localhost, envios.nortelog.localhost, adminer.no
                        Service postgres ──► Deployment postgres (1 réplica)
                                                ├─ Secret postgres-credentials
                                                └─ PVC postgres-data (1 GiB, local-path)
+```
 
 ## Tecnologías
 
@@ -77,31 +83,34 @@ En Adminer, el servidor es `postgres`, con el usuario y la contraseña de tu `.e
 Otros objetivos del Makefile: `make images`, `make stop`, `make start` y `make destroy`. El procedimiento completo está en `runbooks/RB-01-despliegue-desde-cero.md`.
 
 ## Estructura del repositorio
+
+```text
 mini-nortelog-k8s/
 ├── README.md
-├── LICENSE # MIT
-├── .gitignore # .env y kubeconfig
+├── LICENSE                  # MIT
+├── .gitignore               # .env y kubeconfig
 ├── .env.example
 ├── .yamllint
 ├── Makefile
 ├── k3d/
-│ └── cluster.yaml # definición del clúster
+│   └── cluster.yaml         # definición del clúster
 ├── k8s/
-│ ├── kustomization.yaml
-│ ├── namespace.yaml
-│ ├── ingress.yaml
-│ ├── web/ # ConfigMap, Deployment, Service
-│ ├── envios/ # Deployment, Service
-│ ├── postgres/ # PVC, Deployment, Service (el Secret no va en Git)
-│ └── adminer/ # Deployment, Service
+│   ├── kustomization.yaml
+│   ├── namespace.yaml
+│   ├── ingress.yaml
+│   ├── web/                 # ConfigMap, Deployment, Service
+│   ├── envios/              # Deployment, Service
+│   ├── postgres/            # PVC, Deployment, Service (el Secret no va en Git)
+│   └── adminer/             # Deployment, Service
 ├── docs/
-│ ├── pruebas.md
-│ └── adr/
-│ └── 001-k3d.md
+│   ├── pruebas.md
+│   └── adr/
+│       └── 001-k3d.md
 ├── runbooks/
-│ └── RB-01-despliegue-desde-cero.md
+│   └── RB-01-despliegue-desde-cero.md
 └── .github/workflows/
     └── ci.yml
+```
 
 ## Pruebas realizadas
 
