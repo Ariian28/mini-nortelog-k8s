@@ -1,6 +1,7 @@
 NS := mini-nortelog
 CLUSTER := mini-nortelog
 IMAGES := nginx:1.27.3-alpine traefik/whoami:v1.10.3 postgres:17.2-alpine adminer:4.8.1
+NODES := server-0 agent-0 agent-1
 
 .PHONY: cluster secret deploy test images stop start destroy
 
@@ -22,7 +23,12 @@ test:
 	done
 
 images:
-	for img in $(IMAGES); do docker pull $$img && k3d image import $$img -c $(CLUSTER); done
+	@for img in $(IMAGES); do \
+		docker pull $$img || exit 1; \
+		for n in $(NODES); do \
+			docker save $$img | docker exec -i k3d-$(CLUSTER)-$$n ctr -n k8s.io images import - >/dev/null || exit 1; \
+		done; \
+	done
 
 stop:
 	k3d cluster stop $(CLUSTER)
