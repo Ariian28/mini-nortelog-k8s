@@ -1,0 +1,16 @@
+1.27.3-alpine: Pulling from library/nginx
+Digest: sha256:814a8e88df978ade80e584cc5b333144b9372a8e3c98872d07137dbf3b44d0e4
+Status: Image is up to date for nginx:1.27.3-alpine
+docker.io/library/nginx:1.27.3-alpine
+v1.10.3: Pulling from traefik/whoami
+Digest: sha256:43a68d10b9dfcfc3ffbfe4dd42100dc9aeaf29b3a5636c856337a5940f1b4f1c
+Status: Image is up to date for traefik/whoami:v1.10.3
+docker.io/traefik/whoami:v1.10.3
+17.2-alpine: Pulling from library/postgres
+Digest: sha256:7e5df973a74872482e320dcbdeb055e178d6f42de0558b083892c50cda833c96
+Status: Image is up to date for postgres:17.2-alpine
+docker.io/library/postgres:17.2-alpine
+4.8.1: Pulling from library/adminer
+Digest: sha256:34d37131366c5aa84e1693dbed48593ed6f95fb450b576c1a7a59d3a9c9e8802
+Status: Image is up to date for adminer:4.8.1
+docker.io/library/adminer:4.8.1
