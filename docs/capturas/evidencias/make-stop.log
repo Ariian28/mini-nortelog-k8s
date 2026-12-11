@@ -1,0 +1,3 @@
+k3d cluster stop mini-nortelog
+[36mINFO[0m[0000] Stopping cluster 'mini-nortelog'             
+[36mINFO[0m[0008] Stopped cluster 'mini-nortelog'              

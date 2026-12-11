@@ -1,0 +1,5 @@
+k3d cluster create --config k3d/cluster.yaml
+[36mINFO[0m[0000] Using config file k3d/cluster.yaml (k3d.io/v1alpha5#simple) 
+[36mINFO[0m[0000] portmapping '8080:80' targets the loadbalancer: defaulting to [servers:*:proxy agents:*:proxy] 
+[31mFATA[0m[0000] Failed to create cluster 'mini-nortelog' because a cluster with that name already exists 
+make: *** [Makefile:9: cluster] Error 1
