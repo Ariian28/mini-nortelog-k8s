@@ -43,7 +43,7 @@ Las ramas de las fases 1 a 5 se encadenaron: cada una partía de la anterior, as
 
 **5. Las URLs dejaron de responder durante la caída de un nodo.** Traefik corría como un único Pod en el nodo parado, así que el Ingress no respondió durante 6 minutos y 15 segundos, aunque las aplicaciones estaban vivas en otros nodos. Está documentado en `docs/pruebas.md`, prueba 5.
 
-[CAPTURA: monitorización de la caída del nodo, o la web sin responder en el navegador]
+La evidencia de esta incidencia está en `docs/pruebas.md`, prueba 5, con los tiempos medidos.
 
 **6. `make images` no importaba todas las imágenes.** `k3d image import` reportaba `content digest not found` y solo dejaba las imágenes en algunos nodos. Se verificó con `ctr -n k8s.io images ls`. La solución fue guardar cada imagen con `docker save` e importarla en cada nodo con `ctr`. Está en la PR #19 y el objetivo ya funciona: cada nodo tiene las cuatro imágenes.
 
@@ -60,12 +60,6 @@ Las ramas de las fases 1 a 5 se encadenaron: cada una partía de la anterior, as
 - Las PR #8 a #12 se fusionaron sin ejecutar su propia pipeline, porque el `ci.yml` llegó en la #13. La cadena completa sí se validó en la #13, y después se ejecutó en cada PR posterior.
 - La PR #14 y las siguientes tienen su propia pipeline en verde antes de fusionarse.
 
-## Capturas pendientes
+## Capturas
 
-- Pestaña Pull requests con todas las PR fusionadas.
-- Grafo de ramas: `git log --graph --oneline --all --decorate`.
-- Tablero de GitHub Projects con las issues.
-- Página de las releases `v0.1.0` y `v1.0.0`.
-- Ejecución de Actions en verde.
-- Adminer conectado a PostgreSQL.
-- Web, envíos y Adminer en el navegador de Windows.
+Todas las capturas y evidencias del proceso están en `docs/capturas/proceso/` y `docs/capturas/evidencias/`, con su lista de control en [docs/capturas/README.md](capturas/README.md).
