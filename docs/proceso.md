@@ -33,7 +33,7 @@ Las ramas de las fases 1 a 5 se encadenaron: cada una partía de la anterior, as
 
 **1. `yamllint` rechazó una línea de 177 caracteres** en `k8s/web/configmap.yaml`, dentro del CSS de la página. Se partió la regla en varias líneas. Commit `fix(lint): parte la línea larga del CSS en el ConfigMap`, en la rama de la fase 6.
 
-[CAPTURA: ejecución de CI con el fallo de `validar` (run 48128356166)]
+![Ejecución de CI con el fallo de validar](capturas/proceso/c-08-ci-fallo.png)
 
 **2. Las recetas del Makefile se pegaron con espacios en lugar de tabulaciones.** `make` no las acepta. Se comprobó con `make -n cluster` y se corrigió la sangría.
 
